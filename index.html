@@ -1,70 +1,233 @@
 
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Free Sindhi and Urdu text processing tools.">
-    <title>Sindhi Urdu Text Tools</title>
+
+    <title>Sindhi Urdu Text Tools 2.0</title>
+
+    <meta name="description" content="Free Sindhi and Urdu word counter, text editor, text cleaner and newspaper headline checker for journalists, writers and students.">
+
+    <meta name="keywords" content="Sindhi Text Tools, Urdu Word Counter, Sindhi Newspaper, Headline Checker, Urdu Text Editor">
+
+    <meta name="author" content="imarsalansyed">
+
+    <meta name="robots" content="index, follow">
+
+    <meta name="theme-color" content="#2563eb">
+
+    <link rel="canonical" href="https://imarsalansyed.github.io/sindhi-urdu-text-tools/">
+
     <link rel="stylesheet" href="style.css">
+
+    <script src="script.js" defer></script>
 </head>
+
 <body>
 
-<header>
+<nav class="navbar">
+    <a class="brand" href="./">SUT Tools <span>2.0</span></a>
+
+    <div class="nav-actions">
+        <select id="language" aria-label="Interface language">
+            <option value="en">English</option>
+            <option value="sd">سنڌي</option>
+            <option value="ur">اردو</option>
+        </select>
+
+        <button id="themeToggle" type="button" aria-label="Toggle theme">🌙</button>
+    </div>
+</nav>
+
+<header class="hero">
+    <span class="version">VERSION 2.0</span>
+
     <h1>Sindhi Urdu Text Tools</h1>
-    <p>Free Online Text Processing Toolkit</p>
-    <h2 lang="sd" dir="rtl">سنڌي ۽ اردو ٽيڪسٽ ٽولز</h2>
+
+    <h2 dir="rtl">سنڌي ۽ اردو ٽيڪسٽ ٽولز</h2>
+
+    <p data-i18n="subtitle">
+        Free Text Processing Toolkit for Everyone
+    </p>
 </header>
 
-<main>
+<main class="container">
 
-    <section class="statistics">
+    <section class="statistics" aria-label="Text statistics">
+
         <div class="stat">
-            <h2 id="wordCount">0</h2>
-            <p>Words</p>
+            <strong id="wordCount">0</strong>
+            <span data-i18n="words">Words</span>
         </div>
 
         <div class="stat">
-            <h2 id="charCount">0</h2>
-            <p>Characters</p>
+            <strong id="charCount">0</strong>
+            <span data-i18n="characters">Characters</span>
         </div>
 
         <div class="stat">
-            <h2 id="lineCount">0</h2>
-            <p>Lines</p>
+            <strong id="noSpaceCount">0</strong>
+            <span data-i18n="noSpaces">Without Spaces</span>
         </div>
+
+        <div class="stat">
+            <strong id="lineCount">0</strong>
+            <span data-i18n="lines">Lines</span>
+        </div>
+
+        <div class="stat">
+            <strong id="paragraphCount">0</strong>
+            <span data-i18n="paragraphs">Paragraphs</span>
+        </div>
+
     </section>
 
-    <section class="editor">
-        <label for="textInput">Enter your text</label>
-        <textarea id="textInput" dir="rtl"
-            placeholder="هتي پنهنجو متن لکو... یہاں اپنا متن لکھیں..."></textarea>
+    <section class="panel">
+
+        <h2 data-i18n="editor">Text Editor</h2>
+
+        <div class="toolbar">
+
+            <div class="field">
+                <label for="fontFamily" data-i18n="font">Font</label>
+
+                <select id="fontFamily">
+                    <option value="Arial">Arial</option>
+                    <option value="Tahoma">Tahoma</option>
+                    <option value="Noto Sans Arabic">Noto Sans Arabic</option>
+                    <option value="Noto Nastaliq Urdu">Noto Nastaliq Urdu</option>
+                    <option value="MB Sindhi">MB Sindhi</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="fontSize" data-i18n="fontSize">Font Size</label>
+
+                <select id="fontSize">
+                    <option value="16">16 px</option>
+                    <option value="18">18 px</option>
+                    <option value="20" selected>20 px</option>
+                    <option value="24">24 px</option>
+                    <option value="28">28 px</option>
+                    <option value="32">32 px</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="direction" data-i18n="direction">Direction</label>
+
+                <select id="direction">
+                    <option value="rtl">RTL</option>
+                    <option value="ltr">LTR</option>
+                    <option value="auto">Auto</option>
+                </select>
+            </div>
+
+        </div>
+
+        <textarea
+            id="textInput"
+            dir="rtl"
+            aria-label="Text editor"
+            placeholder="هتي پنهنجو متن لکو... یہاں اپنا متن لکھیں..."
+            spellcheck="false"></textarea>
+
+        <div class="actions">
+
+            <button id="cleanBtn" data-i18n="clean">Clean Text</button>
+
+            <button id="spacesBtn" data-i18n="spaces">Remove Extra Spaces</button>
+
+            <button id="blankBtn" data-i18n="blank">Remove Blank Lines</button>
+
+            <button id="copyBtn" data-i18n="copy">Copy Text</button>
+
+            <button id="downloadBtn" data-i18n="download">Download TXT</button>
+
+            <button id="clearBtn" class="danger" data-i18n="clear">Clear Text</button>
+
+        </div>
+
     </section>
 
-    <section class="tools">
-        <button onclick="cleanText()">Clean Text</button>
-        <button onclick="removeSpaces()">Remove Extra Spaces</button>
-        <button onclick="copyText()">Copy Text</button>
-        <button onclick="downloadText()">Download Text</button>
-        <button onclick="clearText()">Clear Text</button>
-        <button onclick="checkHeadline(10)">3-Column Checker</button>
-        <button onclick="checkHeadline(15)">5-Column Checker</button>
+    <section class="panel">
+
+        <h2 data-i18n="newspaper">Newspaper Headline Checker</h2>
+
+        <p class="muted" data-i18n="checkerHelp">
+            Select a newspaper column or enter your own word limit.
+        </p>
+
+        <div class="column-grid" id="columnButtons">
+
+            <button data-column="1">1 Column</button>
+            <button data-column="2">2 Columns</button>
+            <button data-column="3">3 Columns</button>
+            <button data-column="4">4 Columns</button>
+            <button data-column="5">5 Columns</button>
+            <button data-column="6">6 Columns</button>
+            <button data-column="7">7 Columns</button>
+            <button data-column="8">8 Columns</button>
+
+        </div>
+
+        <div class="custom-limit">
+
+            <label for="customLimit" data-i18n="customLimit">
+                Custom Word Limit
+            </label>
+
+            <input type="number" id="customLimit" min="1" max="10000" value="20">
+
+            <button id="checkCustom" data-i18n="check">Check Limit</button>
+
+        </div>
+
+        <div class="progress-track">
+            <div id="progressBar"></div>
+        </div>
+
+        <div id="headlineResult" class="result" role="status" aria-live="polite">
+            Select a column to check your headline.
+        </div>
+
     </section>
 
-    <p id="result" role="status" aria-live="polite"></p>
+    <div id="message" class="message" role="status" aria-live="polite" hidden></div>
+
+    <section class="panel about">
+
+        <h2 data-i18n="about">About This Project</h2>
+
+        <p data-i18n="aboutText">
+            A free and open-source toolkit for Sindhi and Urdu journalists, writers, students and content creators.
+        </p>
+
+        <p data-i18n="privacy">
+            Your text is processed locally in your browser. This toolkit does not send your text to a server.
+        </p>
+
+        <a href="https://github.com/imarsalansyed/sindhi-urdu-text-tools"
+           target="_blank" rel="noopener noreferrer">
+            GitHub Repository ↗
+        </a>
+
+    </section>
 
 </main>
 
 <footer>
-    <p>Sindhi Urdu Text Tools</p>
-    <p>Free &amp; Open Source | MIT License</p>
-    <p>Developed by imarsalansyed</p>
-    <a href="https://github.com/imarsalansyed/sindhi-urdu-text-tools">
-        View on GitHub
-    </a>
-</footer>
 
-<script src="script.js"></script>
+    <h3>Sindhi Urdu Text Tools</h3>
+
+    <p>Free &amp; Open Source | MIT License</p>
+
+    <p>Version 2.0 | 2026</p>
+
+    <p>Developed by imarsalansyed</p>
+
+</footer>
 
 </body>
 </html>
