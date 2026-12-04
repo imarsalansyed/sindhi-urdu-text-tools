@@ -1,0 +1,214 @@
+/* Sindhi Urdu Text Tools - Website Design */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, "Noto Sans Arabic", sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+    line-height: 1.6;
+}
+
+/* Header */
+
+header {
+    background: linear-gradient(135deg, #0f172a, #1e40af);
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+header h1 {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+header p {
+    color: #cbd5e1;
+    font-size: 16px;
+}
+
+header h2 {
+    margin-top: 15px;
+    font-size: 25px;
+}
+
+/* Main Layout */
+
+main {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+/* Statistics Cards */
+
+.statistics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.stat {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 22px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.stat h2 {
+    font-size: 32px;
+    color: #2563eb;
+}
+
+.stat p {
+    color: #64748b;
+}
+
+/* Text Editor */
+
+.editor {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 20px;
+}
+
+.editor label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+textarea {
+    width: 100%;
+    min-height: 300px;
+    padding: 18px;
+    font-family: "Noto Sans Arabic", Arial, sans-serif;
+    font-size: 21px;
+    line-height: 2;
+    border: 2px solid #cbd5e1;
+    border-radius: 8px;
+    resize: vertical;
+    background: #f8fafc;
+    color: #0f172a;
+    direction: rtl;
+    text-align: right;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+    background: white;
+}
+
+/* Tool Buttons */
+
+.tools {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+button {
+    padding: 14px 18px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+button:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 3px;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* Result Message */
+
+#result {
+    margin-top: 20px;
+    padding: 15px;
+    background: #dbeafe;
+    border-radius: 8px;
+    color: #1e40af;
+    text-align: center;
+    font-weight: bold;
+}
+
+#result:empty {
+    display: none;
+}
+
+/* Footer */
+
+footer {
+    background: #0f172a;
+    color: #cbd5e1;
+    text-align: center;
+    padding: 30px 20px;
+    margin-top: 40px;
+}
+
+footer a {
+    color: #93c5fd;
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+/* Mobile Responsive Design */
+
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 25px;
+    }
+
+    .statistics {
+        gap: 8px;
+    }
+
+    .stat {
+        padding: 12px 5px;
+    }
+
+    .stat h2 {
+        font-size: 25px;
+    }
+
+    .tools {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    textarea {
+        font-size: 18px;
+        min-height: 250px;
+    }
+}
+
+@media (max-width: 400px) {
+    .tools {
+        grid-template-columns: 1fr;
+    }
+}
