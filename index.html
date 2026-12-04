@@ -1,1 +1,70 @@
 
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free Sindhi and Urdu text processing tools.">
+    <title>Sindhi Urdu Text Tools</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Sindhi Urdu Text Tools</h1>
+    <p>Free Online Text Processing Toolkit</p>
+    <h2 lang="sd" dir="rtl">سنڌي ۽ اردو ٽيڪسٽ ٽولز</h2>
+</header>
+
+<main>
+
+    <section class="statistics">
+        <div class="stat">
+            <h2 id="wordCount">0</h2>
+            <p>Words</p>
+        </div>
+
+        <div class="stat">
+            <h2 id="charCount">0</h2>
+            <p>Characters</p>
+        </div>
+
+        <div class="stat">
+            <h2 id="lineCount">0</h2>
+            <p>Lines</p>
+        </div>
+    </section>
+
+    <section class="editor">
+        <label for="textInput">Enter your text</label>
+        <textarea id="textInput" dir="rtl"
+            placeholder="هتي پنهنجو متن لکو... یہاں اپنا متن لکھیں..."></textarea>
+    </section>
+
+    <section class="tools">
+        <button onclick="cleanText()">Clean Text</button>
+        <button onclick="removeSpaces()">Remove Extra Spaces</button>
+        <button onclick="copyText()">Copy Text</button>
+        <button onclick="downloadText()">Download Text</button>
+        <button onclick="clearText()">Clear Text</button>
+        <button onclick="checkHeadline(10)">3-Column Checker</button>
+        <button onclick="checkHeadline(15)">5-Column Checker</button>
+    </section>
+
+    <p id="result" role="status" aria-live="polite"></p>
+
+</main>
+
+<footer>
+    <p>Sindhi Urdu Text Tools</p>
+    <p>Free &amp; Open Source | MIT License</p>
+    <p>Developed by imarsalansyed</p>
+    <a href="https://github.com/imarsalansyed/sindhi-urdu-text-tools">
+        View on GitHub
+    </a>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
